@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceX Starship</title>
+<meta name="description" content="Čo je Starship, z čoho sa skladá, harmonogram letov a video z posledného štartu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --surface:#131417;
+    --text:#f2f2f0;
+    --muted:#a0a6ad;
+    --line:#2a2d33;
+    --accent:#ff6a1a;
+    --dim:#5a5f67;
+    --radius:4px;
+    --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s16:128px;
+    --f-h1:clamp(48px,8vw,128px);
+    --f-h2:clamp(32px,4vw,56px);
+    --f-body:18px;
+    --f-label:13px;
+    --mono:"Space Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",sans-serif;font-size:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,svg,iframe{display:block;max-width:100%}
+  a{color:var(--accent);text-underline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--s3)}
+  .label{font-family:var(--mono);font-size:var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  h1{font-size:var(--f-h1);line-height:1;letter-spacing:-.02em;margin:0;font-weight:800;max-width:11ch}
+  h2{font-size:var(--f-h2);line-height:1.05;letter-spacing:-.02em;margin:0 0 var(--s3);font-weight:800}
+  h3{font-size:var(--f-body);line-height:1.3;margin:0 0 var(--s1);font-weight:700}
+  p{margin:0;max-width:65ch}
+  .muted{color:var(--muted)}
+
+  /* Navigácia */
+  header.top{position:absolute;top:0;left:0;right:0;z-index:5}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:80px}
+  .logo{display:flex;align-items:center;gap:var(--s1);font-weight:800;font-size:var(--f-body);color:var(--text);text-decoration:none;min-height:44px}
+  nav.menu{display:flex;gap:var(--s4)}
+  nav.menu a{color:var(--text);text-decoration:none;opacity:.75;display:inline-flex;align-items:center;min-height:44px;transition:opacity .2s}
+  nav.menu a:hover{opacity:1;color:var(--accent)}
+
+  /* Úvod – wow moment */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#000}
+  .hero-media{position:absolute;inset:0;transform:scale(1.1);transform-origin:50% 40%;will-change:transform}
+  .hero-media img,.hero-media svg{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.15) 35%,rgba(10,10,11,.75) 75%,var(--bg) 100%)}
+  .hero-copy{position:absolute;left:0;right:0;bottom:var(--s12);z-index:2;will-change:transform,opacity}
+  .hero-copy .label{color:var(--accent);display:block;margin-bottom:var(--s3)}
+  .hero-cap{position:absolute;right:0;left:0;bottom:var(--s4);z-index:2}
+  .hero-cap .wrap{display:flex;justify-content:flex-end}
+  .hero-cap p{font-family:var(--mono);font-size:var(--f-label);color:var(--muted);max-width:40ch;text-align:right}
+  .hero-cap b{color:var(--text);font-weight:400}
+
+  /* Sekcie */
+  section.block{padding:var(--s16) 0 0}
+  .section-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);margin-bottom:var(--s8)}
+  .section-head > *{grid-column:1 / span 8}
+  .section-head .label{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+  .section-head .label::before{content:"";width:var(--s4);height:1px;background:var(--accent)}
+  .lead{color:var(--muted)}
+
+  /* Intro text + čísla */
+  .intro{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
+  .intro-text{grid-column:1 / span 7;display:grid;gap:var(--s2)}
+  .intro-text p:first-child{font-size:var(--f-body)}
+  .intro-text strong{color:var(--text);font-weight:700}
+  .intro-text p{color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+  .btn{display:inline-flex;align-items:center;gap:var(--s1);font-weight:700;font-size:var(--f-body);padding:0 var(--s3);min-height:52px;border-radius:var(--radius);text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .btn-primary{background:var(--accent);color:#0a0a0b}
+  .btn-primary:hover{background:#ff8340;transform:translateY(-1px)}
+  .btn-secondary{color:var(--text);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--text)}
+  .facts{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:var(--s12)}
+  .fact{padding:var(--s4) var(--s3) 0 0;border-right:1px solid var(--line)}
+  .fact + .fact{padding-left:var(--s3)}
+  .fact:last-child{border-right:0}
+  .fact b{display:block;font-size:var(--f-h2);line-height:1;font-weight:800;letter-spacing:-.02em;margin-bottom:var(--s2);font-variant-numeric:tabular-nums}
+  .fact span{display:block}
+
+  /* Fotky */
+  figure{margin:0}
+  .photo .media{position:relative;background:var(--surface);aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius)}
+  .photo .media img,.photo .media svg{width:100%;height:100%;object-fit:cover}
+  .photo figcaption{padding-top:var(--s2);font-size:var(--f-label);font-family:var(--mono);color:var(--muted);line-height:1.5}
+  .photo figcaption b{color:var(--text);font-weight:400}
+
+  /* Schéma */
+  .parts-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);align-items:start}
+  .schema{grid-column:1 / span 4;position:sticky;top:var(--s4)}
+  .parts-list{grid-column:6 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s6);list-style:none;margin:0;padding:0}
+  .part{border-top:1px solid var(--line);padding:var(--s3) 0 var(--s4)}
+  .part-top{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s1)}
+  .num{font-family:var(--mono);font-size:var(--f-label);color:var(--text)}
+  .num.flame{color:var(--accent)}
+  .part .stage{font-family:var(--mono);font-size:var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .part p{color:var(--muted)}
+
+  /* Harmonogram */
+  .legend{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
+  .legend span{display:inline-flex;align-items:center;gap:var(--s1)}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .dot.ok{background:var(--text)} .dot.fail{background:var(--dim)} .dot.plan{border:2px solid var(--accent)}
+  .overview{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0;margin-bottom:var(--s12)}
+  .overview svg{width:100%;height:auto}
+  .timeline-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);align-items:start}
+  .timeline{grid-column:1 / span 7;list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .year{font-family:var(--mono);font-size:var(--f-label);letter-spacing:.12em;color:var(--accent);margin:var(--s6) 0 var(--s2) var(--s6)}
+  .year:first-child{margin-top:0}
+  .tl-item{position:relative;padding:var(--s2) 0 var(--s3) var(--s6);border-bottom:1px solid var(--line);margin-left:0}
+  .tl-item .marker{position:absolute;left:0;top:24px;width:15px;height:15px;border-radius:50%;border:3px solid var(--bg)}
+  .tl-item.ok .marker{background:var(--text)}
+  .tl-item.fail .marker{background:var(--dim)}
+  .tl-item.plan .marker{background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent)}
+  .tl-top{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s1)}
+  .tl-top h3{margin:0}
+  .date{font-family:var(--mono);font-size:var(--f-label);color:var(--muted)}
+  .badge{font-family:var(--mono);font-size:var(--f-label);letter-spacing:.12em;text-transform:uppercase;margin-left:auto}
+  .ok .badge{color:var(--text)}
+  .fail .badge{color:var(--muted)}
+  .plan .badge{color:var(--accent)}
+  .tl-item p{color:var(--muted)}
+  .tl-item.highlight{background:linear-gradient(90deg,rgba(255,106,26,.08),transparent 70%)}
+  .tl-item.highlight h3{color:var(--accent)}
+  .side{grid-column:9 / -1;display:grid;gap:var(--s6);position:sticky;top:var(--s4)}
+  .source{border-top:1px solid var(--line);padding-top:var(--s3);color:var(--muted)}
+  .source h3{color:var(--text)}
+  .source ul{margin:var(--s2) 0;padding-left:var(--s2)}
+  .source li{margin-bottom:var(--s1)}
+  .photo.tall .media{aspect-ratio:3/4}
+
+  /* Video */
+  .video-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-meta{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
+  .video-meta p{color:var(--muted)}
+  .video-link{margin-top:var(--s2);color:var(--muted);font-family:var(--mono);font-size:var(--f-label);word-break:break-all}
+  .launch-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s12)}
+
+  footer{border-top:1px solid var(--line);margin-top:var(--s16);padding:var(--s6) 0;color:var(--muted);font-size:var(--f-label);font-family:var(--mono);line-height:1.7}
+  footer p{margin:0 0 var(--s1);max-width:none}
+
+  /* Objavovanie (skryté stavy len s JS) */
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease-out,transform .7s ease-out}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (max-width: 960px){
+    .schema,.parts-list,.timeline,.side,.intro-text,.section-head > *{grid-column:1 / -1}
+    .schema{position:static;max-width:400px}
+    .side{position:static}
+    .parts-list{margin-top:var(--s6)}
+  }
+  @media (max-width: 720px){
+    .wrap{padding:0 var(--s2)}
+    section.block{padding-top:72px}
+    nav.menu{display:none}
+    .hero{min-height:560px}
+    .hero-copy{bottom:var(--s12)}
+    .hero-cap p{text-align:left}
+    .hero-cap .wrap{justify-content:flex-start}
+    .parts-list{grid-template-columns:1fr}
+    .launch-photos{grid-template-columns:1fr}
+    .facts{margin-top:var(--s8)}
+    .fact{padding-right:var(--s1)}
+    .fact + .fact{padding-left:var(--s2)}
+    .btn{flex:1 1 auto;justify-content:center}
+    .badge{margin-left:0}
+    .overview{overflow-x:auto}
+    .overview svg{min-width:640px}
+    .section-head{margin-bottom:var(--s6)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-media{transform:none!important}
+    .hero-copy{transform:none!important;opacity:1!important}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  // Ak sa fotka nenačíta, nahradí ju vlastná ilustrácia v SVG.
+  function fotkaNahrada(img){
+    var t = document.getElementById('nahrada-svg');
+    if(!t || !img.parentNode) return;
+    var svg = t.content.firstElementChild.cloneNode(true);
+    svg.setAttribute('aria-label', 'Ilustrácia namiesto fotky: ' + (img.alt || 'Starship'));
+    img.parentNode.replaceChild(svg, img);
+  }
+</script>
+</head>
+<body>
+
+<!-- Náhradná ilustrácia pre fotky, ktoré sa nenačítajú -->
+<template id="nahrada-svg">
+  <svg viewBox="0 0 400 300" role="img" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fb-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="400" height="300" fill="#131417"/>
+    <path d="M190 268 L210 268 L218 300 L182 300 Z" fill="url(#fb-flame)"/>
+    <rect x="186" y="150" width="28" height="118" rx="3" fill="#a0a6ad"/>
+    <rect x="186" y="78" width="28" height="70" fill="#c9d1d9"/>
+    <path d="M186 78 Q186 40 200 32 Q214 40 214 78 Z" fill="#c9d1d9"/>
+    <path d="M186 60 L176 72 L186 82 Z M214 60 L224 72 L214 82 Z M186 132 L174 148 L186 148 Z M214 132 L226 148 L214 148 Z" fill="#5a5f67"/>
+    <text x="200" y="22" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#a0a6ad">Fotka sa nenačítala</text>
+  </svg>
+</template>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#uvod">
+      <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2 Q15 7 15 13 L15 21 L5 21 L5 13 Q5 7 10 2Z" fill="#f2f2f0"/><path d="M7 22 L13 22 L10 27Z" fill="#ff6a1a"/></svg>
+      Starship
+    </a>
+    <nav class="menu" aria-label="Hlavná navigácia">
+      <a href="#uvod">Úvod</a>
+      <a href="#casti">Časti rakety</a>
+      <a href="#harmonogram">Harmonogram</a>
+      <a href="#video">Video</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ÚVOD -->
+<section class="hero" id="uvod">
+  <figure class="hero-media" id="heroMedia">
+    <img src="obrazky/hero.jpg" alt="Starship na štartovacej rampe v Starbase pred letom 5, v noci" width="1920" height="1284" onerror="fotkaNahrada(this)">
+  </figure>
+  <div class="hero-copy" id="heroCopy">
+    <div class="wrap">
+      <span class="label">SpaceX · Starbase, Texas</span>
+      <h1>Starship, najväčšia raketa, aká kedy letela</h1>
+    </div>
+  </div>
+  <div class="hero-cap">
+    <div class="wrap"><p><b>Starship na rampe v Starbase</b> v noci pred piatym letom (október 2024).</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap intro">
+    <div class="intro-text reveal">
+      <p><strong>Starship je dvojstupňová raketa firmy SpaceX</strong>, ktorú tvorí nosič Super Heavy a loď Starship.</p>
+      <p>Oba stupne sa majú po lete vrátiť na Zem a letieť znova, čo má výrazne zlacniť cestu do vesmíru.</p>
+      <p>SpaceX ju chce použiť na vynášanie satelitov Starlink, na pristátie astronautov NASA na Mesiaci a neskôr na lety na Mars.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#video">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg>
+          Pozrieť posledný štart
+        </a>
+        <a class="btn btn-secondary" href="#harmonogram">Harmonogram letov</a>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b data-count="14">14</b><span class="label">testovacích letov</span></div>
+      <div class="fact"><b data-count="39">39</b><span class="label">motorov Raptor</span></div>
+      <div class="fact"><b data-count="2">2</b><span class="label">znovupoužiteľné stupne</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ČASTI RAKETY -->
+<section class="block" id="casti">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Konštrukcia</span>
+        <h2>Z čoho sa raketa skladá</h2>
+        <p class="lead">Hore je loď Starship, dole nosič Super Heavy. Čísla v schéme zodpovedajú kartám vpravo.</p>
+      </div>
+    </div>
+
+    <div class="parts-grid">
+      <div class="schema reveal">
+        <svg viewBox="0 0 360 820" role="img" aria-labelledby="schema-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="schema-title">Schéma rakety Starship s očíslovanými časťami</title>
+          <defs>
+            <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6b7280"/><stop offset=".35" stop-color="#e2e6ea"/><stop offset=".7" stop-color="#b8bfc7"/><stop offset="1" stop-color="#6b7280"/>
+            </linearGradient>
+            <linearGradient id="flameg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#ff6a1a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g font-family="Space Mono,monospace" font-size="12" fill="#a0a6ad" letter-spacing="1.5">
+            <text x="22" y="200" transform="rotate(-90 22 200)" text-anchor="middle">LOĎ STARSHIP</text>
+            <text x="22" y="560" transform="rotate(-90 22 560)" text-anchor="middle">NOSIČ SUPER HEAVY</text>
+          </g>
+          <path d="M34 40 V360" stroke="#f2f2f0" stroke-width="1"/>
+          <path d="M34 384 V760" stroke="#ff6a1a" stroke-width="1"/>
+          <!-- LOĎ -->
+          <path d="M150 140 Q150 62 180 30 Q210 62 210 140 Z" fill="url(#steel)"/>
+          <rect x="150" y="140" width="60" height="226" fill="url(#steel)"/>
+          <path d="M180 30 Q210 62 210 140 L210 366 L180 366 Z" fill="#1e2126" opacity=".9"/>
+          <rect x="156" y="86" width="18" height="30" rx="3" fill="none" stroke="#5a5f67" stroke-width="1.5"/>
+          <path d="M150 88 L130 112 L130 136 L150 130 Z M210 88 L230 112 L230 136 L210 130 Z" fill="#3a3e45"/>
+          <path d="M150 300 L124 330 L124 362 L150 362 Z M210 300 L236 330 L236 362 L210 362 Z" fill="#3a3e45"/>
+          <path d="M160 366 L168 380 L176 366 Z M172 366 L180 382 L188 366 Z M184 366 L192 380 L200 366 Z" fill="#5a5f67"/>
+          <!-- medzistupeň -->
+          <rect x="148" y="382" width="64" height="20" fill="#3a3e45"/>
+          <g stroke="#6b7280" stroke-width="2"><path d="M156 386 v12 M166 386 v12 M176 386 v12 M186 386 v12 M196 386 v12 M206 386 v12"/></g>
+          <!-- NOSIČ -->
+          <rect x="148" y="402" width="64" height="350" fill="url(#steel)"/>
+          <path d="M148 560 H212" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="180" y="490" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#1e2126">CH₄</text>
+          <text x="180" y="660" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#1e2126">LOX</text>
+          <g fill="#3a3e45"><rect x="128" y="414" width="20" height="26" rx="2"/><rect x="212" y="414" width="20" height="26" rx="2"/></g>
+          <g stroke="#6b7280" stroke-width="1"><path d="M132 418 l12 18 M132 428 l8 12 M138 418 l6 9 M216 418 l12 18 M216 428 l8 12 M222 418 l6 9"/></g>
+          <path d="M152 752 L162 772 L172 752 Z M168 752 L180 774 L192 752 Z M188 752 L198 772 L208 752 Z" fill="#5a5f67"/>
+          <path d="M150 772 Q180 830 210 772 Z" fill="url(#flameg)"/>
+          <!-- vodiace čiary -->
+          <g stroke="#3a3e45" stroke-width="1" fill="none">
+            <path d="M174 101 H292"/><path d="M230 124 L262 140 H292"/><path d="M210 230 H292"/>
+            <path d="M236 340 L262 330 H292"/><path d="M200 373 L262 366 H292"/><path d="M212 392 L262 402 H292"/>
+            <path d="M232 427 L262 438 H292"/><path d="M212 600 H292"/><path d="M208 762 H292"/>
+          </g>
+          <g font-family="Space Mono,monospace" font-size="13" font-weight="700" text-anchor="middle">
+            <g fill="#f2f2f0">
+              <circle cx="306" cy="101" r="13"/><circle cx="306" cy="140" r="13"/><circle cx="306" cy="230" r="13"/>
+              <circle cx="306" cy="330" r="13"/><circle cx="306" cy="366" r="13"/>
+            </g>
+            <g fill="#ff6a1a">
+              <circle cx="306" cy="402" r="13"/><circle cx="306" cy="438" r="13"/>
+              <circle cx="306" cy="600" r="13"/><circle cx="306" cy="762" r="13"/>
+            </g>
+            <g fill="#0a0a0b">
+              <text x="306" y="106">1</text><text x="306" y="145">2</text><text x="306" y="235">3</text>
+              <text x="306" y="335">4</text><text x="306" y="371">5</text><text x="306" y="407">6</text>
+              <text x="306" y="443">7</text><text x="306" y="605">8</text><text x="306" y="767">9</text>
+            </g>
+          </g>
+          <g font-family="Space Mono,monospace" font-size="11" fill="#a0a6ad">
+            <path d="M72 30 V752 M66 30 H78 M66 752 H78" stroke="#3a3e45" stroke-width="1"/>
+            <text x="80" y="396" transform="rotate(-90 80 396)" text-anchor="middle" dy="-12">cca 120 m</text>
+          </g>
+        </svg>
+      </div>
+
+      <ol class="parts-list">
+        <li class="part reveal"><div class="part-top"><span class="num">01</span><span class="stage">Loď</span></div><h3>Nosová časť a nákladový priestor</h3><p>Do špičky lode sa cez veľké dvere vkladajú satelity a v budúcnosti aj náklad alebo posádka.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num">02</span><span class="stage">Loď</span></div><h3>Predné klapky</h3><p>Dve menšie pohyblivé krídelká pri špičke riadia loď pri páde atmosférou ako parašutista rukami.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num">03</span><span class="stage">Loď</span></div><h3>Tepelný štít</h3><p>Tisíce šesťuholníkových keramických dlaždíc chránia jednu stranu lode pred teplotou nad 1 400 °C pri návrate.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num">04</span><span class="stage">Loď</span></div><h3>Zadné klapky</h3><p>Väčšie klapky pri spodku lode spolu s prednými udržiavajú loď v stabilnej polohe „bruchom napred“.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num">05</span><span class="stage">Loď</span></div><h3>Šesť motorov lode</h3><p>Tri motory Raptor sú pre let v atmosfére a tri s veľkými tryskami pre efektívny ťah vo vákuu.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num flame">06</span><span class="stage">Nosič</span></div><h3>Medzistupňový prstenec</h3><p>Prederavený prstenec umožňuje, aby loď zapálila motory ešte pred oddelením od nosiča (tzv. hot staging).</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num flame">07</span><span class="stage">Nosič</span></div><h3>Mriežkové kormidlá</h3><p>Štyri mriežky navrchu nosiča ho riadia pri návrate a slúžia aj ako úchyty, za ktoré ho chytí veža.</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num flame">08</span><span class="stage">Nosič</span></div><h3>Nádrže na palivo</h3><p>Väčšinu nosiča tvoria nádrže z nehrdzavejúcej ocele s kvapalným metánom (CH₄) a kvapalným kyslíkom (LOX).</p></li>
+        <li class="part reveal"><div class="part-top"><span class="num flame">09</span><span class="stage">Nosič</span></div><h3>33 motorov Raptor</h3><p>Na spodku nosiča je 33 motorov Raptor, ktoré spolu dávajú najväčší ťah zo všetkých doteraz postavených rakiet.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- HARMONOGRAM -->
+<section class="block" id="harmonogram">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Harmonogram letov</span>
+        <h2>Od prvého štartu po obežnú dráhu</h2>
+        <p class="lead">Prehľad všetkých 14 testovacích letov od apríla 2023 a dvoch najbližších plánovaných štartov. Stav k 5. novembru 2026.</p>
+        <div class="legend label">
+          <span><i class="dot ok"></i>Úspešný štart</span>
+          <span><i class="dot fail"></i>Neúspech</span>
+          <span><i class="dot plan"></i>Plánovaný</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overview reveal">
+      <svg viewBox="0 0 1000 170" role="img" aria-labelledby="ov-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="ov-title">Časová os letov Starship 2023 až 2026</title>
+        <g font-family="Space Mono,monospace">
+          <g stroke="#2a2d33" stroke-width="1"><path d="M30 24 V130 M275 24 V130 M520 24 V130 M745 24 V130"/></g>
+          <g font-size="13" fill="#a0a6ad" letter-spacing="1.5"><text x="42" y="40">2023</text><text x="287" y="40">2024</text><text x="532" y="40">2025</text><text x="757" y="40">2026</text></g>
+          <path d="M30 90 H970" stroke="#2a2d33" stroke-width="1"/>
+          <g stroke="#0a0a0b" stroke-width="3">
+            <circle cx="95" cy="90" r="13" fill="#5a5f67"/><circle cx="200" cy="90" r="13" fill="#5a5f67"/>
+            <circle cx="330" cy="90" r="13" fill="#f2f2f0"/><circle cx="375" cy="90" r="13" fill="#f2f2f0"/>
+            <circle cx="430" cy="90" r="13" fill="#f2f2f0"/><circle cx="470" cy="90" r="13" fill="#f2f2f0"/>
+            <circle cx="545" cy="90" r="13" fill="#5a5f67"/><circle cx="585" cy="90" r="13" fill="#5a5f67"/>
+            <circle cx="625" cy="90" r="13" fill="#5a5f67"/><circle cx="665" cy="90" r="13" fill="#f2f2f0"/>
+            <circle cx="705" cy="90" r="13" fill="#f2f2f0"/><circle cx="790" cy="90" r="13" fill="#f2f2f0"/>
+            <circle cx="835" cy="90" r="13" fill="#f2f2f0"/><circle cx="880" cy="90" r="16" fill="#ff6a1a"/>
+          </g>
+          <circle cx="920" cy="90" r="11" fill="#0a0a0b" stroke="#ff6a1a" stroke-width="2"/>
+          <circle cx="952" cy="90" r="11" fill="#0a0a0b" stroke="#ff6a1a" stroke-width="2"/>
+          <g font-size="11" font-weight="700" text-anchor="middle">
+            <g fill="#f2f2f0"><text x="95" y="94">1</text><text x="200" y="94">2</text><text x="545" y="94">7</text><text x="585" y="94">8</text><text x="625" y="94">9</text></g>
+            <g fill="#0a0a0b"><text x="330" y="94">3</text><text x="375" y="94">4</text><text x="430" y="94">5</text><text x="470" y="94">6</text><text x="665" y="94">10</text><text x="705" y="94">11</text><text x="790" y="94">12</text><text x="835" y="94">13</text><text x="880" y="94">14</text></g>
+          </g>
+          <g font-size="10" font-weight="700" fill="#ff6a1a" text-anchor="middle"><text x="920" y="94">15</text><text x="952" y="94">16</text></g>
+          <g font-size="11" fill="#a0a6ad" text-anchor="middle">
+            <path d="M430 108 V140" stroke="#3a3e45" stroke-width="1"/><text x="430" y="158">1. chytenie nosiča</text>
+            <path d="M880 110 V140" stroke="#3a3e45" stroke-width="1"/><text x="880" y="158" fill="#ff6a1a">1. obežná dráha</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="timeline-grid">
+      <ol class="timeline">
+        <li class="year">2023</li>
+        <li class="tl-item fail reveal"><span class="marker"></span><div class="tl-top"><h3>Let 1</h3><span class="date">20. 4. 2023</span><span class="badge">Neúspech</span></div><p>Prvý let celej rakety. Viacero motorov vypadlo, raketa sa roztočila a pred oddelením stupňov ju zničil bezpečnostný systém.</p></li>
+        <li class="tl-item fail reveal"><span class="marker"></span><div class="tl-top"><h3>Let 2</h3><span class="date">18. 11. 2023</span><span class="badge">Neúspech</span></div><p>Prvé oddelenie stupňov za chodu motorov vyšlo, no nosič aj loď boli neskôr stratené.</p></li>
+        <li class="year">2024</li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 3</h3><span class="date">14. 3. 2024</span><span class="badge">Úspech</span></div><p>Loď prvý raz dosiahla plánovanú rýchlosť a otestovala presun paliva; pri návrate do atmosféry sa však stratila.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 4</h3><span class="date">6. 6. 2024</span><span class="badge">Úspech</span></div><p>Oba stupne prvý raz kontrolovane pristáli na hladine, nosič v Mexickom zálive a loď v Indickom oceáne.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 5</h3><span class="date">13. 10. 2024</span><span class="badge">Úspech</span></div><p>Štartovacia veža prvý raz chytila vracajúci sa nosič svojimi ramenami.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 6</h3><span class="date">19. 11. 2024</span><span class="badge">Úspech</span></div><p>Loď zopakovala zapálenie motora vo vesmíre a pristála na hladine za denného svetla.</p></li>
+        <li class="year">2025</li>
+        <li class="tl-item fail reveal"><span class="marker"></span><div class="tl-top"><h3>Let 7</h3><span class="date">16. 1. 2025</span><span class="badge">Neúspech</span></div><p>Debut lode „Block 2“. Nosič veža chytila, loď sa však pre únik paliva rozpadla.</p></li>
+        <li class="tl-item fail reveal"><span class="marker"></span><div class="tl-top"><h3>Let 8</h3><span class="date">6. 3. 2025</span><span class="badge">Neúspech</span></div><p>Nosič opäť chytený, loď stratila kontrolu po výpadku motorov.</p></li>
+        <li class="tl-item fail reveal"><span class="marker"></span><div class="tl-top"><h3>Let 9</h3><span class="date">27. 5. 2025</span><span class="badge">Neúspech</span></div><p>Prvý let opakovane použitého nosiča; loď dosiahla vesmír, no pre únik paliva nevypustila náklad.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 10</h3><span class="date">26. 8. 2025</span><span class="badge">Úspech</span></div><p>Loď vypustila 8 makiet satelitov Starlink a pristála na hladine 3 metre od cieľa.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 11</h3><span class="date">13. 10. 2025</span><span class="badge">Úspech</span></div><p>Posledný let verzie Block 2 s presným pristátím lode v Indickom oceáne.</p></li>
+        <li class="year">2026</li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 12</h3><span class="date">22. 5. 2026</span><span class="badge">Úspech</span></div><p>Prvý let novej verzie „Block 3“ z druhej rampy v Starbase; loď vypustila 22 satelitov a makiet.</p></li>
+        <li class="tl-item ok reveal"><span class="marker"></span><div class="tl-top"><h3>Let 13</h3><span class="date">24. 7. 2026</span><span class="badge">Úspech</span></div><p>Prvé vypustenie satelitov Starlink V3; loď po pristátí na hladine prvý raz prežila prevrátenie.</p></li>
+        <li class="tl-item ok highlight reveal"><span class="marker"></span><div class="tl-top"><h3>Let 14</h3><span class="date">28. 9. 2026</span><span class="badge">Úspech</span></div><p>Prvý let na obežnú dráhu (asi 275 km): loď vypustila 26 ostrých satelitov Starlink V3 a po zhruba troch hodinách pristála v Tichom oceáne.</p></li>
+        <li class="tl-item plan reveal"><span class="marker"></span><div class="tl-top"><h3>Let 15</h3><span class="date">najskôr 12. 11. 2026</span><span class="badge">Plánovaný</span></div><p>SpaceX chce prvý raz zachytiť vežou aj samotnú loď, nielen nosič.</p></li>
+        <li class="tl-item plan reveal"><span class="marker"></span><div class="tl-top"><h3>Let 16</h3><span class="date">najskôr 10. 12. 2026</span><span class="badge">Plánovaný</span></div><p>Prvý štart Starship z Floridy, z rampy LC-39A v Kennedyho vesmírnom stredisku.</p></li>
+      </ol>
+
+      <aside class="side">
+        <figure class="photo tall reveal">
+          <div class="media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Starship_lifted_off_from_Starbase_during_flight_test_11.jpg" alt="Starship štartuje zo Starbase počas letu 11" loading="lazy" width="1600" height="2400" onerror="fotkaNahrada(this)">
+          </div>
+          <figcaption><b>Let 11</b>, október 2025: štart zo Starbase.</figcaption>
+        </figure>
+        <div class="source reveal">
+          <h3>Odkiaľ sú údaje</h3>
+          <p>Dátumy a výsledky letov som prevzal z týchto zdrojov (overené 5. 11. 2026):</p>
+          <ul>
+            <li><a href="https://en.wikipedia.org/wiki/List_of_Starship_launches" target="_blank" rel="noopener">Wikipedia: List of Starship launches</a></li>
+            <li><a href="https://www.space.com/news/live/spacex-starship-flight-14-live-updates-sept-28-2026-starship-first-orbital-launch-attempt" target="_blank" rel="noopener">Space.com: Starship Flight 14 live updates</a></li>
+            <li><a href="https://www.cnn.com/2026/09/28/science/live-news/spacex-starship-flight-14-launch" target="_blank" rel="noopener">CNN: SpaceX reaches orbit in Starship test flight</a></li>
+            <li><a href="https://www.npr.org/2026/05/23/nx-s1-5832402/spacex-biggest-starship-flight" target="_blank" rel="noopener">NPR: let 12 a verzia Block 3</a></li>
+          </ul>
+          <p>Dátumy plánovaných letov sa často posúvajú; „najskôr“ znamená najskorší ohlásený termín.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="block" id="video">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Posledný štart</span>
+        <h2>Let 14: Starship prvý raz na obežnej dráhe</h2>
+        <p class="lead">28. septembra 2026 Starship odštartoval zo Starbase, dosiahol obežnú dráhu a vypustil 26 satelitov Starlink.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/s2U54BS25bE" title="Blastoff! SpaceX Starship launches to orbit for first time, booster splashes down (VideoFromSpace)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-meta">
+        <p>Video: kanál VideoFromSpace na YouTube. Ak sa prehrávač v prehliadači nespustí, otvorte video priamo na YouTube.</p>
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=s2U54BS25bE" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10l8-5z" fill="currentColor"/></svg>
+          Otvoriť na YouTube
+        </a>
+      </div>
+      <p class="video-link">Odkaz: <a href="https://www.youtube.com/watch?v=s2U54BS25bE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=s2U54BS25bE</a></p>
+    </div>
+
+    <div class="launch-photos">
+      <figure class="photo reveal">
+        <div class="media"><img src="obrazky/start-ift5.jpg" alt="Starship stúpa nad Starbase, za ním biely oblak výfukových plynov" loading="lazy" width="1920" height="1288" onerror="fotkaNahrada(this)"></div>
+        <figcaption><b>Let 5</b>: raketa stúpa nad pobrežím Texasu.</figcaption>
+      </figure>
+      <figure class="photo reveal">
+        <div class="media"><img src="obrazky/chytenie-boostra.jpg" alt="Nosič Super Heavy pristáva so zapálenými motormi medzi ramenami štartovacej veže" loading="lazy" width="1920" height="2467" onerror="fotkaNahrada(this)"></div>
+        <figcaption><b>Let 5</b>: veža chytá vracajúci sa nosič.</figcaption>
+      </figure>
+      <figure class="photo reveal">
+        <div class="media"><img src="obrazky/hero.jpg" alt="Starship na rampe v noci" loading="lazy" width="1920" height="1284" onerror="fotkaNahrada(this)" style="object-position:58% 30%"></div>
+        <figcaption><b>Pred štartom</b>: raketa pripravená na rampe.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fotky: Wikimedia Commons. Steve Jurvetson (<a href="https://commons.wikimedia.org/wiki/File:SpaceX_Starship_before_IFT-5.jpg" target="_blank" rel="noopener">Starship pred letom 5</a>, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_IFT-5_Launch_(54063581561).jpg" target="_blank" rel="noopener">štart letu 5</a>), CC BY 2.0; Bech, Prospectprospekt, Steve Jurvetson (<a href="https://commons.wikimedia.org/wiki/File:Starship_5_Booster_Landing_on_Mechzilla.jpg" target="_blank" rel="noopener">chytenie nosiča</a>), CC BY 2.0; Shujianyang (<a href="https://commons.wikimedia.org/wiki/File:Starship_lifted_off_from_Starbase_during_flight_test_11.jpg" target="_blank" rel="noopener">štart letu 11</a>), CC BY-SA 4.0. Schémy a ilustrácie sú vlastné (SVG).</p>
+    <p>Neoficiálna informačná stránka, nie je spojená so spoločnosťou SpaceX.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  // Odpočítanie čísel (raz)
+  var nums = document.querySelectorAll('[data-count]');
+  function count(el){
+    var end = +el.dataset.count, t0 = null, dur = 1200;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if(!reduce && 'IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ count(en.target); co.unobserve(en.target); } });
+    }, {threshold:.6});
+    nums.forEach(function(n){ n.textContent = '0'; co.observe(n); });
+  }
+
+  // Wow moment: fotka sa pri scrollovaní približuje 1,1 → 1, nadpis odchádza rýchlejšie
+  var media = document.getElementById('heroMedia'), copy = document.getElementById('heroCopy');
+  if(reduce || !media) return;
+  var ticking = false;
+  function update(){
+    var h = window.innerHeight, y = Math.min(window.scrollY, h);
+    var p = y / h;
+    media.style.transform = 'translate3d(0,' + (y * 0.25) + 'px,0) scale(' + (1.1 - 0.1 * p) + ')';
+    copy.style.transform = 'translate3d(0,' + (-y * 0.45) + 'px,0)';
+    copy.style.opacity = Math.max(1 - p * 1.6, 0);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
